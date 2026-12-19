@@ -1,6 +1,8 @@
 # Skyjo Score
 
-A dependency-free score tracker for Skyjo game nights. Add players, validate each round, record the first player to finish, and follow cumulative scores on a chart. The game ends when a player reaches 100 cumulative points, with a fullscreen final ranking.
+A dependency-free, mobile-first score tracker for Skyjo game nights. Start from the welcome banner, add players, and move between compact round entry, sorted standings, and a cumulative chart with tabs. The game ends when a player reaches 100 cumulative points, with a fullscreen final ranking.
+
+The first player to finish has their round score doubled when it is equal to or higher than any other player’s score. A strictly lowest first-finisher score is not doubled.
 
 ## Run locally
 

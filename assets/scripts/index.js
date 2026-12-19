@@ -315,6 +315,13 @@ export class SkyjoApp {
 
         this.elements.historyList.innerHTML = [...rounds].reverse().map(round => {
             const firstPlayer = players.find(player => player.id === round.firstToFinishId);
+            const scores = players.map(player => {
+                const rawScore = round.scores[player.id] ?? 0;
+                const adjustedScore = this.game.getRoundScore(round, player.id);
+                const doubled = adjustedScore !== rawScore;
+                const displayedScore = doubled ? `${rawScore} × 2 = ${adjustedScore}` : adjustedScore;
+                return `<li>${escapeHtml(player.name)} <strong class="${doubled ? 'doubled-score' : ''}">${displayedScore}</strong></li>`;
+            }).join('');
             return `
                 <article class="history-round">
                     <div class="history-round-header">
@@ -322,7 +329,7 @@ export class SkyjoApp {
                         <span class="first-finisher">🏁 ${escapeHtml(firstPlayer?.name ?? 'Unknown player')} finished first</span>
                     </div>
                     <ul class="history-scores">
-                        ${players.map(player => `<li>${escapeHtml(player.name)} <strong>${round.scores[player.id] ?? 0}</strong></li>`).join('')}
+                        ${scores}
                     </ul>
                 </article>
             `;

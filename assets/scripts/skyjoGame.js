@@ -134,11 +134,27 @@ export class SkyjoGame {
         return round;
     }
 
+    shouldDoubleRoundScore(round, playerId) {
+        if (round.firstToFinishId !== playerId) {
+            return false;
+        }
+
+        const score = round.scores[playerId] ?? 0;
+        return Object.entries(round.scores).some(([otherPlayerId, otherScore]) =>
+            otherPlayerId !== playerId && otherScore <= score
+        );
+    }
+
+    getRoundScore(round, playerId) {
+        const score = round.scores[playerId] ?? 0;
+        return this.shouldDoubleRoundScore(round, playerId) ? score * 2 : score;
+    }
+
     getTotals() {
         const totals = Object.fromEntries(this.state.players.map(player => [player.id, 0]));
         for (const round of this.state.rounds) {
             for (const player of this.state.players) {
-                totals[player.id] += round.scores[player.id] ?? 0;
+                totals[player.id] += this.getRoundScore(round, player.id);
             }
         }
         return totals;
@@ -148,7 +164,7 @@ export class SkyjoGame {
         const runningTotals = Object.fromEntries(this.state.players.map(player => [player.id, 0]));
         return this.state.rounds.map(round => {
             for (const player of this.state.players) {
-                runningTotals[player.id] += round.scores[player.id] ?? 0;
+                runningTotals[player.id] += this.getRoundScore(round, player.id);
             }
             return {
                 number: round.number,
