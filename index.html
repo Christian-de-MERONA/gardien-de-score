@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#6c5ce7">
     <link rel="stylesheet" href="./assets/styles/style.css">
-    <title>Skyjo Score — The score guardian</title>
+    <title>Skyjo Score — Gardien des scores</title>
 </head>
 
 <body>
@@ -17,8 +17,8 @@
                 <span>Skyjo <strong>Score</strong></span>
             </div>
             <div class="header-actions">
-                <button id="home-button" class="button button-ghost" type="button">Home</button>
-                <button id="new-game" class="button button-ghost" type="button">New game</button>
+                <button id="home-button" class="button button-ghost" type="button">Accueil</button>
+                <button id="new-game" class="button button-ghost" type="button">Nouvelle partie</button>
             </div>
         </header>
 
@@ -26,13 +26,13 @@
             <section id="welcome-screen" class="welcome-screen" aria-labelledby="page-title">
                 <div class="hero welcome-hero">
                     <div class="hero-copy">
-                        <p class="eyebrow">THE SCORE GUARDIAN</p>
-                        <h1 id="page-title">Every card.<br><span>Every point.</span></h1>
-                        <p>Keep the score, celebrate the comebacks.</p>
+                        <p class="eyebrow">LE GARDIEN DES SCORES</p>
+                        <h1 id="page-title">Chaque carte.<br><span>Chaque point.</span></h1>
+                        <p>Suivez les scores, célébrez les remontées.</p>
                     </div>
                     <div class="welcome-actions">
-                        <button id="welcome-resume" class="button button-ghost" type="button" hidden>Resume game</button>
-                        <button id="welcome-new-game" class="button button-primary button-large" type="button">New game <span aria-hidden="true">→</span></button>
+                        <button id="welcome-resume" class="button button-ghost" type="button" hidden>Reprendre la partie</button>
+                        <button id="welcome-new-game" class="button button-primary button-large" type="button">Nouvelle partie <span aria-hidden="true">→</span></button>
                     </div>
                 </div>
             </section>
@@ -40,85 +40,85 @@
             <section id="setup-screen" class="panel setup-panel" aria-labelledby="players-title" hidden>
                 <div class="section-heading">
                     <div>
-                        <p class="eyebrow">LET’S PLAY</p>
-                        <h2 id="players-title">Who’s playing?</h2>
+                        <p class="eyebrow">À VOUS DE JOUER</p>
+                        <h2 id="players-title">Qui joue ?</h2>
                     </div>
-                    <button id="setup-home" class="button button-ghost setup-home" type="button" aria-label="Back to menu">Menu</button>
+                    <button id="setup-home" class="button button-ghost setup-home" type="button" aria-label="Retour au menu">Menu</button>
                 </div>
                 <form id="player-form" class="player-form">
-                    <label for="player-name">Player name</label>
+                    <label for="player-name">Nom du joueur</label>
                     <div class="input-action">
-                        <input id="player-name" name="player-name" type="text" maxlength="40" autocomplete="off" placeholder="e.g. Léa" required>
-                        <button class="button button-primary" type="submit">Add</button>
+                        <input id="player-name" name="player-name" type="text" maxlength="40" autocomplete="off" placeholder="ex. Léa" required>
+                        <button class="button button-primary" type="submit">Ajouter</button>
                     </div>
                 </form>
                 <p id="setup-error" class="form-error" role="alert" hidden></p>
-                <ul id="player-list" class="player-list" aria-label="Players"></ul>
-                <p id="setup-hint" class="muted">Add your players, then start the game.</p>
-                <button id="start-game" class="button button-primary button-large start-game" type="button">Start game <span aria-hidden="true">→</span></button>
+                <ul id="player-list" class="player-list" aria-label="Joueurs"></ul>
+                <p id="setup-hint" class="muted">Ajoutez vos joueurs, puis lancez la partie.</p>
+                <button id="start-game" class="button button-primary button-large start-game" type="button">Lancer la partie <span aria-hidden="true">→</span></button>
             </section>
 
             <section id="game-screen" hidden>
-                <nav class="tabs" role="tablist" aria-label="Game views">
-                    <button id="tab-round" class="tab-button" type="button" role="tab" aria-selected="true" aria-controls="round-tab" data-tab="round">Round</button>
-                    <button id="tab-chart" class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="chart-tab" data-tab="chart" tabindex="-1">Chart</button>
+                <nav class="tabs" role="tablist" aria-label="Vues de la partie">
+                    <button id="tab-round" class="tab-button" type="button" role="tab" aria-selected="true" aria-controls="round-tab" data-tab="round">Manche</button>
+                    <button id="tab-chart" class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="chart-tab" data-tab="chart" tabindex="-1">Graphique</button>
                 </nav>
 
                 <section id="round-tab" class="tab-panel panel" role="tabpanel" aria-labelledby="tab-round">
                     <div class="section-heading compact-heading">
                         <div>
-                            <p class="eyebrow">ROUND <span id="round-number"></span></p>
-                            <h2 id="round-title">How did it go?</h2>
+                            <p class="eyebrow">MANCHE <span id="round-number"></span></p>
+                            <h2 id="round-title">Comment s’est passée la manche ?</h2>
                         </div>
                         <span id="game-status" class="status-pill"></span>
                     </div>
-                    <p class="muted round-instructions">Add scores. Tap “First” for the finisher; their score doubles unless strictly lowest.</p>
+                    <p class="muted round-instructions">Saisissez les scores. Touchez « 1er » pour le joueur arrivé en premier ; son score est doublé sauf s’il est strictement le plus bas.</p>
                     <form id="round-form">
                         <div id="round-entry">
                             <div class="form-totals-heading">
-                                <h3 id="totals-title">Total / round</h3>
-                                <span class="muted">Lowest total first</span>
+                                <h3 id="totals-title">Total / manche</h3>
+                                <span class="muted">Total le plus bas d’abord</span>
                             </div>
                             <div id="score-fields" class="score-fields"></div>
                             <p id="round-error" class="form-error" role="alert" hidden></p>
                             <div class="form-actions">
-                                <button id="validate-round" class="button button-primary button-large" type="submit">Validate round <span aria-hidden="true">→</span></button>
+                                <button id="validate-round" class="button button-primary button-large" type="submit">Valider la manche <span aria-hidden="true">→</span></button>
                             </div>
                         </div>
                     </form>
                     <div id="game-over-message" class="game-over-message" hidden>
                         <div>
-                            <p class="eyebrow">100 POINTS REACHED</p>
-                            <h3>That’s a wrap!</h3>
+                            <p class="eyebrow">100 POINTS ATTEINTS</p>
+                            <h3>C’est terminé !</h3>
                         </div>
-                        <button id="show-scoreboard" class="button button-primary" type="button">Final scores</button>
+                        <button id="show-scoreboard" class="button button-primary" type="button">Scores finaux</button>
                     </div>
                 </section>
 
                 <section id="chart-tab" class="tab-panel panel chart-panel" role="tabpanel" aria-labelledby="tab-chart" hidden>
                     <div class="section-heading compact-heading">
                         <div>
-                            <p class="eyebrow">THE BIG PICTURE</p>
-                            <h2>Scores on the rise</h2>
-                            <p class="muted">Cumulative points after each round.</p>
+                            <p class="eyebrow">VUE D’ENSEMBLE</p>
+                            <h2>L’évolution des scores</h2>
+                            <p class="muted">Points cumulés après chaque manche.</p>
                         </div>
                     </div>
                     <div id="score-chart" class="score-chart"></div>
-                    <div id="chart-legend" class="chart-legend" aria-label="Chart legend"></div>
-                    <h3 class="subsection-title">Round history</h3>
+                    <div id="chart-legend" class="chart-legend" aria-label="Légende du graphique"></div>
+                    <h3 class="subsection-title">Historique des manches</h3>
                     <div id="history-list" class="history-list"></div>
                 </section>
             </section>
         </main>
     </div>
 
-    <div id="numeric-keypad" class="numeric-keypad" role="group" aria-label="Numeric keypad" hidden>
+    <div id="numeric-keypad" class="numeric-keypad" role="group" aria-label="Clavier numérique" hidden>
         <div class="keypad-header">
             <div>
-                <p class="eyebrow">ROUND SCORE</p>
+                <p class="eyebrow">SCORE DE LA MANCHE</p>
                 <strong id="keypad-player"></strong>
             </div>
-            <button class="button button-ghost" type="button" data-keypad-done>Done</button>
+            <button class="button button-ghost" type="button" data-keypad-done>Terminé</button>
         </div>
         <output id="keypad-display" class="keypad-display" aria-live="polite">0</output>
         <div class="keypad-grid">
@@ -131,21 +131,21 @@
             <button class="keypad-key" type="button" data-key="7">7</button>
             <button class="keypad-key" type="button" data-key="8">8</button>
             <button class="keypad-key" type="button" data-key="9">9</button>
-            <button class="keypad-key" type="button" data-key="sign" aria-label="Toggle positive or negative">±</button>
+            <button class="keypad-key" type="button" data-key="sign" aria-label="Basculer entre positif et négatif">±</button>
             <button class="keypad-key" type="button" data-key="0">0</button>
-            <button class="keypad-key" type="button" data-key="backspace" aria-label="Backspace">⌫</button>
+            <button class="keypad-key" type="button" data-key="backspace" aria-label="Effacer le dernier chiffre">⌫</button>
         </div>
     </div>
 
     <div id="scoreboard" class="scoreboard" role="dialog" aria-modal="true" aria-labelledby="scoreboard-title" hidden>
         <div class="scoreboard-card">
-            <p class="eyebrow">GAME OVER</p>
-            <h2 id="scoreboard-title">The final scoreboard</h2>
+            <p class="eyebrow">PARTIE TERMINÉE</p>
+            <h2 id="scoreboard-title">Le classement final</h2>
             <p id="scoreboard-subtitle" class="scoreboard-subtitle"></p>
             <ol id="scoreboard-list" class="scoreboard-list"></ol>
             <div class="scoreboard-actions">
-                <button id="scoreboard-close" class="button button-ghost" type="button">Back to game</button>
-                <button id="scoreboard-restart" class="button button-primary" type="button">Play again</button>
+                <button id="scoreboard-close" class="button button-ghost" type="button">Retour à la partie</button>
+                <button id="scoreboard-restart" class="button button-primary" type="button">Rejouer</button>
             </div>
         </div>
     </div>

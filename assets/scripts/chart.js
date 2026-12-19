@@ -18,7 +18,7 @@ export class ScoreChart {
 
     render(players, cumulativeRounds) {
         if (cumulativeRounds.length === 0) {
-            this.container.innerHTML = '<p class="chart-empty">Validate your first round to start the chart.</p>';
+            this.container.innerHTML = '<p class="chart-empty">Validez votre première manche pour démarrer le graphique.</p>';
             this.legendContainer.innerHTML = '';
             return;
         }
@@ -40,7 +40,7 @@ export class ScoreChart {
         const labelStep = Math.max(1, Math.ceil(cumulativeRounds.length / 8));
         const elements = [
             `<svg viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="score-chart-title">`,
-            '<title id="score-chart-title">Cumulative scores by round</title>'
+            '<title id="score-chart-title">Scores cumulés par manche</title>'
         ];
 
         for (let tick = 0; tick <= 5; tick += 1) {
@@ -55,14 +55,14 @@ export class ScoreChart {
         const targetY = y(TARGET_SCORE);
         elements.push(
             `<line class="chart-target" x1="${margin.left}" y1="${targetY}" x2="${width - margin.right}" y2="${targetY}"></line>`,
-            `<text class="chart-target-label" x="${width - margin.right}" y="${targetY - 8}" text-anchor="end">${TARGET_SCORE} point target</text>`
+            `<text class="chart-target-label" x="${width - margin.right}" y="${targetY - 8}" text-anchor="end">Objectif de ${TARGET_SCORE} points</text>`
         );
 
         cumulativeRounds.forEach((round, index) => {
             if (index % labelStep !== 0 && index !== cumulativeRounds.length - 1) {
                 return;
             }
-            elements.push(`<text class="chart-axis-label" x="${x(index)}" y="${height - 16}" text-anchor="middle">Round ${round.number}</text>`);
+            elements.push(`<text class="chart-axis-label" x="${x(index)}" y="${height - 16}" text-anchor="middle">Manche ${round.number}</text>`);
         });
 
         players.forEach((player, playerIndex) => {
@@ -77,7 +77,7 @@ export class ScoreChart {
             );
             points.forEach(point => {
                 elements.push(
-                    `<circle class="chart-point" cx="${point.x}" cy="${point.y}" r="5" fill="${color}"><title>${escapeHtml(player.name)}: ${point.value} points</title></circle>`
+                    `<circle class="chart-point" cx="${point.x}" cy="${point.y}" r="5" fill="${color}"><title>${escapeHtml(player.name)} : ${point.value} points</title></circle>`
                 );
             });
         });

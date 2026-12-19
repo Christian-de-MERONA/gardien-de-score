@@ -50,25 +50,25 @@ export class SkyjoGame {
 
     startGame() {
         if (this.state.players.length === 0) {
-            throw new Error('Add at least one player before starting the game.');
+            throw new Error('Ajoutez au moins un joueur avant de lancer la partie.');
         }
         this.state.started = true;
     }
 
     addPlayer(name) {
         if (this.state.started || this.state.rounds.length > 0) {
-            throw new Error('Players cannot be changed after the game starts.');
+            throw new Error('Les joueurs ne peuvent plus être modifiés après le début de la partie.');
         }
 
         const trimmedName = String(name ?? '').trim();
         if (!trimmedName) {
-            throw new Error('Enter a player name.');
+            throw new Error('Saisissez un nom de joueur.');
         }
         if (trimmedName.length > 40) {
-            throw new Error('Player names must be 40 characters or fewer.');
+            throw new Error('Les noms de joueurs doivent contenir 40 caractères maximum.');
         }
         if (this.state.players.some(player => player.name.toLowerCase() === trimmedName.toLowerCase())) {
-            throw new Error('Each player must have a different name.');
+            throw new Error('Chaque joueur doit avoir un nom différent.');
         }
 
         const player = { id: createId(), name: trimmedName };
@@ -79,7 +79,7 @@ export class SkyjoGame {
 
     removePlayer(playerId) {
         if (this.state.started || this.state.rounds.length > 0) {
-            throw new Error('Players cannot be changed after the game starts.');
+            throw new Error('Les joueurs ne peuvent plus être modifiés après le début de la partie.');
         }
 
         this.state.players = this.state.players.filter(player => player.id !== playerId);
@@ -101,13 +101,13 @@ export class SkyjoGame {
 
     validateRound() {
         if (!this.state.started) {
-            throw new Error('Start the game before validating a round.');
+            throw new Error('Lancez la partie avant de valider une manche.');
         }
         if (this.isGameOver()) {
-            throw new Error('This game is already finished.');
+            throw new Error('Cette partie est déjà terminée.');
         }
         if (this.state.players.length === 0) {
-            throw new Error('Add at least one player before validating a round.');
+            throw new Error('Ajoutez au moins un joueur avant de valider une manche.');
         }
 
         const scores = {};
@@ -115,13 +115,13 @@ export class SkyjoGame {
             const rawScore = this.state.draft.scores[player.id];
             const score = Number(rawScore);
             if (String(rawScore ?? '').trim() === '' || !Number.isInteger(score)) {
-                throw new Error(`Enter a whole-number score for ${player.name}.`);
+                throw new Error(`Saisissez un nombre entier pour ${player.name}.`);
             }
             scores[player.id] = score;
         }
 
         if (!this.state.players.some(player => player.id === this.state.draft.firstToFinishId)) {
-            throw new Error('Choose the player who finished first.');
+            throw new Error('Sélectionnez le joueur arrivé en premier.');
         }
 
         const round = {
@@ -226,7 +226,7 @@ export class SkyjoGame {
 
     assertPlayer(playerId) {
         if (!this.state.players.some(player => player.id === playerId)) {
-            throw new Error('Unknown player.');
+            throw new Error('Joueur inconnu.');
         }
     }
 }
