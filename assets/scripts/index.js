@@ -62,6 +62,10 @@ export class SkyjoApp {
             scoreboardList: element('scoreboard-list'),
             scoreboardClose: element('scoreboard-close'),
             scoreboardRestart: element('scoreboard-restart'),
+            newGameChoice: element('new-game-choice'),
+            restartWithPlayers: element('restart-with-players'),
+            startFromScratch: element('start-from-scratch'),
+            cancelNewGame: element('cancel-new-game'),
             toast: element('toast')
         };
         this.chart = new ScoreChart(this.elements.scoreChart, this.elements.chartLegend);
@@ -101,8 +105,13 @@ export class SkyjoApp {
         this.elements.showScoreboard.addEventListener('click', () => this.showScoreboard());
         this.elements.scoreboardClose.addEventListener('click', () => this.hideScoreboard());
         this.elements.scoreboardRestart.addEventListener('click', () => this.requestNewGame());
+        this.elements.restartWithPlayers.addEventListener('click', () => this.restartWithPlayers());
+        this.elements.startFromScratch.addEventListener('click', () => this.startFromScratch());
+        this.elements.cancelNewGame.addEventListener('click', () => this.hideNewGameChoice());
         document.addEventListener('keydown', event => {
-            if (event.key === 'Escape' && !this.elements.scoreboard.hidden) {
+            if (event.key === 'Escape' && !this.elements.newGameChoice.hidden) {
+                this.hideNewGameChoice();
+            } else if (event.key === 'Escape' && !this.elements.scoreboard.hidden) {
                 this.hideScoreboard();
             }
         });
@@ -228,20 +237,42 @@ export class SkyjoApp {
     }
 
     requestNewGame() {
-        if (this.game.hasProgress()
-            && !window.confirm('Commencer une nouvelle partie avec les mêmes joueurs ? Les manches et les scores seront réinitialisés.')) {
+        if (!this.game.hasProgress()) {
+            this.startFromScratch();
             return;
         }
 
+        this.keypad.hide(true);
+        this.elements.newGameChoice.hidden = false;
+        document.body.classList.add('choice-open');
+        this.elements.restartWithPlayers.focus();
+    }
+
+    restartWithPlayers() {
+        this.hideNewGameChoice();
         this.game.restart();
         this.screen = this.game.started ? 'game' : 'setup';
         this.activeTab = 'round';
         this.persist();
         this.hideScoreboard();
         this.render();
-        this.showToast(this.game.players.length > 0
-            ? 'Nouvelle partie avec les mêmes joueurs.'
-            : 'Ajoutez vos joueurs pour commencer une nouvelle partie.');
+        this.showToast('Nouvelle partie avec les mêmes joueurs.');
+    }
+
+    startFromScratch() {
+        this.hideNewGameChoice();
+        this.game.reset();
+        this.screen = 'setup';
+        this.activeTab = 'round';
+        this.persist();
+        this.hideScoreboard();
+        this.render();
+        this.showToast('Ajoutez vos joueurs pour commencer une nouvelle partie.');
+    }
+
+    hideNewGameChoice() {
+        this.elements.newGameChoice.hidden = true;
+        document.body.classList.remove('choice-open');
     }
 
     confirmRefresh(event) {
