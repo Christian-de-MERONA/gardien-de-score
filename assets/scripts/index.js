@@ -69,7 +69,11 @@ export class SkyjoApp {
             toast: element('toast')
         };
         this.chart = new ScoreChart(this.elements.scoreChart, this.elements.chartLegend);
-        this.keypad = new NumericKeypad(this.elements.numericKeypad, this.elements.keypadDisplay, this.elements.keypadPlayer);
+        this.keypad = new NumericKeypad(
+            this.elements.numericKeypad,
+            this.elements.keypadDisplay,
+            this.elements.keypadPlayer
+        );
         this.toastTimeout = null;
         this.bindEvents();
         this.render();
@@ -333,7 +337,9 @@ export class SkyjoApp {
         const highestTotal = Math.max(0, ...Object.values(totals));
         const displayedRound = gameOver ? rounds.length : rounds.length + 1;
         this.elements.roundNumber.textContent = String(displayedRound).padStart(2, '0');
-        this.elements.roundTitle.textContent = gameOver ? 'Les scores finaux sont disponibles' : `Manche ${rounds.length + 1}`;
+        this.elements.roundTitle.textContent = gameOver
+            ? 'Les scores finaux sont disponibles'
+            : `Manche ${rounds.length + 1}`;
         this.elements.gameStatus.textContent = `Maximum : ${highestTotal} / ${TARGET_SCORE}`;
         this.elements.roundEntry.hidden = gameOver;
         this.elements.gameOverMessage.hidden = !gameOver;
@@ -375,7 +381,8 @@ export class SkyjoApp {
 
     renderHistory(players, rounds) {
         if (rounds.length === 0) {
-            this.elements.historyList.innerHTML = '<p class="muted empty-history">Aucune manche validée pour le moment.</p>';
+            this.elements.historyList.innerHTML =
+                '<p class="muted empty-history">Aucune manche validée pour le moment.</p>';
             return;
         }
 
@@ -436,7 +443,8 @@ export class SkyjoApp {
 
         this.keypad.hide(true);
         const rankings = this.game.getRankings();
-        this.elements.scoreboardSubtitle.textContent = `Le seuil de ${TARGET_SCORE} points a été atteint. Le score cumulé le plus bas remporte la partie.`;
+        this.elements.scoreboardSubtitle.textContent =
+            `Le seuil de ${TARGET_SCORE} points a été atteint. Le score cumulé le plus bas remporte la partie.`;
         this.elements.scoreboardList.innerHTML = rankings.map(player => {
             const colorIndex = this.game.players.findIndex(item => item.id === player.id);
             return `
@@ -497,7 +505,10 @@ export class SkyjoApp {
         try {
             this.storage.save(this.game);
         } catch {
-            this.showToast('Ce navigateur n’a pas pu enregistrer la partie. Gardez cet onglet ouvert.', true);
+            this.showToast(
+                'Ce navigateur n’a pas pu enregistrer la partie. Gardez cet onglet ouvert.',
+                true
+            );
         }
     }
 }

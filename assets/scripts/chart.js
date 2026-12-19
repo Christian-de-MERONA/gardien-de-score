@@ -67,7 +67,11 @@ function getLatestLabels(players, cumulativeRounds, x, y, width, height, margin)
 
         for (const candidateX of xOptions) {
             const positions = [];
-            for (let candidateY = margin.top; candidateY <= maxY; candidateY += LATEST_LABEL_HEIGHT + LATEST_LABEL_GAP) {
+            for (
+                let candidateY = margin.top;
+                candidateY <= maxY;
+                candidateY += LATEST_LABEL_HEIGHT + LATEST_LABEL_GAP
+            ) {
                 positions.push(candidateY);
             }
             if (positions[positions.length - 1] !== maxY) {
@@ -96,7 +100,8 @@ export class ScoreChart {
 
     render(players, cumulativeRounds) {
         if (cumulativeRounds.length === 0) {
-            this.container.innerHTML = '<p class="chart-empty">Validez votre première manche pour démarrer le graphique.</p>';
+            this.container.innerHTML =
+                '<p class="chart-empty">Validez votre première manche pour démarrer le graphique.</p>';
             this.legendContainer.innerHTML = '';
             return;
         }

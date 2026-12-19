@@ -6,6 +6,10 @@ Sélectionnez un champ de score pour ouvrir le clavier numérique du bas de l’
 
 Le score de la manche du joueur arrivé en premier est doublé s’il est égal ou supérieur au score d’un autre joueur. Un score de premier arrivé strictement inférieur à tous les autres n’est pas doublé. Si le score doublé est négatif, il devient 0.
 
+## Documentation technique
+
+Consultez le [guide JavaScript](docs/JAVASCRIPT.md) pour l’architecture des modules, la structure des données, les règles de calcul et les conventions de code.
+
 ## Exécuter localement
 
 L’application utilise des modules JavaScript ; servez donc le dépôt avec un serveur HTTP statique plutôt que d’ouvrir directement `index.html` :
