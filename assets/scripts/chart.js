@@ -23,16 +23,18 @@ export class ScoreChart {
             return;
         }
 
-        const width = 800;
-        const height = 360;
-        const margin = { top: 24, right: 24, bottom: 48, left: 58 };
+        const width = 600;
+        const height = 600;
+        const margin = { top: 30, right: 20, bottom: 60, left: 70 };
         const plotWidth = width - margin.left - margin.right;
         const plotHeight = height - margin.top - margin.bottom;
         const scores = cumulativeRounds.flatMap(round => Object.values(round.scores));
         const lowestScore = Math.min(0, ...scores);
-        const highestScore = Math.max(TARGET_SCORE, ...scores);
-        const yMin = lowestScore < 0 ? Math.floor(lowestScore / 20) * 20 - 20 : 0;
-        const yMax = Math.max(TARGET_SCORE + 20, Math.ceil(highestScore / 20) * 20 + 20);
+        const highestScore = Math.max(0, ...scores);
+        const range = Math.max(highestScore - lowestScore, 20);
+        const padding = Math.max(5, range * 0.1);
+        const yMin = lowestScore < 0 ? lowestScore - padding : 0;
+        const yMax = highestScore + padding;
         const x = index => cumulativeRounds.length === 1
             ? margin.left + plotWidth / 2
             : margin.left + (index / (cumulativeRounds.length - 1)) * plotWidth;
@@ -52,11 +54,13 @@ export class ScoreChart {
             );
         }
 
-        const targetY = y(TARGET_SCORE);
-        elements.push(
-            `<line class="chart-target" x1="${margin.left}" y1="${targetY}" x2="${width - margin.right}" y2="${targetY}"></line>`,
-            `<text class="chart-target-label" x="${width - margin.right}" y="${targetY - 8}" text-anchor="end">Objectif de ${TARGET_SCORE} points</text>`
-        );
+        if (TARGET_SCORE >= yMin && TARGET_SCORE <= yMax) {
+            const targetY = y(TARGET_SCORE);
+            elements.push(
+                `<line class="chart-target" x1="${margin.left}" y1="${targetY}" x2="${width - margin.right}" y2="${targetY}"></line>`,
+                `<text class="chart-target-label" x="${width - margin.right}" y="${targetY - 8}" text-anchor="end">Objectif de ${TARGET_SCORE} points</text>`
+            );
+        }
 
         cumulativeRounds.forEach((round, index) => {
             if (index % labelStep !== 0 && index !== cumulativeRounds.length - 1) {
@@ -77,7 +81,7 @@ export class ScoreChart {
             );
             points.forEach(point => {
                 elements.push(
-                    `<circle class="chart-point" cx="${point.x}" cy="${point.y}" r="5" fill="${color}"><title>${escapeHtml(player.name)} : ${point.value} points</title></circle>`
+                    `<circle class="chart-point" cx="${point.x}" cy="${point.y}" r="7" fill="${color}"><title>${escapeHtml(player.name)} : ${point.value} points</title></circle>`
                 );
             });
         });
