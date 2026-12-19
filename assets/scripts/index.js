@@ -20,14 +20,25 @@ export class SkyjoApp {
     constructor() {
         this.storage = new GameStorage();
         this.game = this.storage.load();
+        this.screen = this.game.started ? 'game' : this.game.hasProgress() ? 'setup' : 'welcome';
+        this.activeTab = 'round';
         this.elements = {
+            appHeader: element('app-header'),
+            welcomeScreen: element('welcome-screen'),
+            welcomeNewGame: element('welcome-new-game'),
+            setupScreen: element('setup-screen'),
+            startGame: element('start-game'),
+            gameScreen: element('game-screen'),
             newGame: element('new-game'),
+            tabs: [...document.querySelectorAll('[data-tab]')],
+            roundTab: element('round-tab'),
+            scoreboardTab: element('scoreboard-tab'),
+            chartTab: element('chart-tab'),
             playerForm: element('player-form'),
             playerName: element('player-name'),
             playerList: element('player-list'),
             setupError: element('setup-error'),
             setupHint: element('setup-hint'),
-            gameSection: element('game-section'),
             roundNumber: element('round-number'),
             roundTitle: element('round-title'),
             gameStatus: element('game-status'),
@@ -36,10 +47,8 @@ export class SkyjoApp {
             roundError: element('round-error'),
             gameOverMessage: element('game-over-message'),
             showScoreboard: element('show-scoreboard'),
-            historySection: element('history-section'),
-            totalsGrid: element('totals-grid'),
+            standingsList: element('standings-list'),
             historyList: element('history-list'),
-            chartSection: element('chart-section'),
             scoreChart: element('score-chart'),
             chartLegend: element('chart-legend'),
             scoreboard: element('scoreboard'),
@@ -63,13 +72,19 @@ export class SkyjoApp {
         });
         this.elements.playerName.addEventListener('input', () => this.clearSetupError());
         this.elements.playerList.addEventListener('click', event => this.removePlayer(event));
+        this.elements.startGame.addEventListener('click', () => this.startGame());
         this.elements.roundForm.addEventListener('submit', event => {
             event.preventDefault();
             this.validateRound();
         });
         this.elements.scoreFields.addEventListener('input', event => this.updateDraft(event));
         this.elements.scoreFields.addEventListener('change', event => this.updateDraft(event));
+        this.elements.tabs.forEach((tab, index) => {
+            tab.addEventListener('click', () => this.switchTab(tab.dataset.tab));
+            tab.addEventListener('keydown', event => this.handleTabKeydown(event, index));
+        });
         this.elements.newGame.addEventListener('click', () => this.requestNewGame());
+        this.elements.welcomeNewGame.addEventListener('click', () => this.requestNewGame());
         this.elements.showScoreboard.addEventListener('click', () => this.showScoreboard(true));
         this.elements.scoreboardClose.addEventListener('click', () => this.hideScoreboard());
         this.elements.scoreboardRestart.addEventListener('click', () => this.requestNewGame());
@@ -79,6 +94,18 @@ export class SkyjoApp {
             }
         });
         window.addEventListener('beforeunload', event => this.confirmRefresh(event));
+    }
+
+    handleTabKeydown(event, index) {
+        if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) {
+            return;
+        }
+        event.preventDefault();
+        const direction = event.key === 'ArrowRight' ? 1 : -1;
+        const nextIndex = (index + direction + this.elements.tabs.length) % this.elements.tabs.length;
+        const nextTab = this.elements.tabs[nextIndex];
+        this.switchTab(nextTab.dataset.tab);
+        nextTab.focus();
     }
 
     addPlayer() {
@@ -106,6 +133,19 @@ export class SkyjoApp {
             this.render();
         } catch (error) {
             this.showToast(error.message, true);
+        }
+    }
+
+    startGame() {
+        try {
+            this.game.startGame();
+            this.screen = 'game';
+            this.activeTab = 'round';
+            this.clearSetupError();
+            this.persist();
+            this.render();
+        } catch (error) {
+            this.showSetupError(error.message);
         }
     }
 
@@ -143,15 +183,18 @@ export class SkyjoApp {
     }
 
     requestNewGame() {
-        if (this.game.hasProgress() && !window.confirm('Start a new game? This will erase the current players and scores.')) {
+        if (this.screen !== 'welcome' && this.game.hasProgress()
+            && !window.confirm('Start a new game? This will erase the current players and scores.')) {
             return;
         }
 
         this.game.reset();
+        this.screen = 'setup';
+        this.activeTab = 'round';
         this.persist();
         this.hideScoreboard();
         this.render();
-        this.showToast('A fresh game is ready.');
+        this.showToast('Add your players to start a fresh game.');
     }
 
     confirmRefresh(event) {
@@ -165,46 +208,57 @@ export class SkyjoApp {
     render() {
         const players = this.game.players;
         const rounds = this.game.rounds;
-        const totals = this.game.getTotals();
         const gameOver = this.game.isGameOver();
 
-        this.renderPlayers(players, rounds.length === 0);
-        this.renderGame(players, rounds, totals, gameOver);
-        this.renderHistory(players, rounds, totals);
-        this.renderChart(players, rounds);
+        this.elements.welcomeScreen.hidden = this.screen !== 'welcome';
+        this.elements.setupScreen.hidden = this.screen !== 'setup';
+        this.elements.gameScreen.hidden = this.screen !== 'game';
+        this.elements.appHeader.hidden = this.screen !== 'game';
+
+        if (this.screen === 'setup') {
+            this.renderPlayers(players);
+        }
+        if (this.screen !== 'game') {
+            return;
+        }
+
+        if (gameOver && this.activeTab === 'round') {
+            this.activeTab = 'scoreboard';
+        }
+        this.renderGame(players, rounds, gameOver);
+        this.renderScoreboard();
+        this.renderHistory(players, rounds);
+        this.renderChart(players);
+        this.switchTab(this.activeTab);
 
         if (gameOver && this.elements.scoreboard.hidden) {
             this.showScoreboard();
         }
     }
 
-    renderPlayers(players, canEdit) {
-        this.elements.playerForm.hidden = !canEdit;
-        this.elements.setupHint.textContent = canEdit
-            ? 'Add at least one player to get started. You can add as many as you like.'
-            : 'Players are locked after the first round is validated.';
+    renderPlayers(players) {
+        this.elements.startGame.disabled = players.length === 0;
+        this.elements.setupHint.textContent = players.length === 0
+            ? 'Add your players, then start the game.'
+            : 'Everyone is ready? Tap Start game.';
         this.elements.playerList.innerHTML = players.length === 0
             ? '<li class="muted">No players yet — add your first player above.</li>'
             : players.map((player, index) => `
                 <li class="player-chip">
                     <span class="player-dot" style="background:${getPlayerColor(index)}"></span>
                     <span>${escapeHtml(player.name)}</span>
-                    ${canEdit ? `<button class="remove-player" type="button" data-remove-player="${escapeHtml(player.id)}" aria-label="Remove ${escapeHtml(player.name)}">×</button>` : ''}
+                    <button class="remove-player" type="button" data-remove-player="${escapeHtml(player.id)}" aria-label="Remove ${escapeHtml(player.name)}">×</button>
                 </li>
             `).join('');
     }
 
-    renderGame(players, rounds, totals, gameOver) {
-        this.elements.gameSection.hidden = players.length === 0;
-        if (players.length === 0) {
-            return;
-        }
-
+    renderGame(players, rounds, gameOver) {
+        const totals = this.game.getTotals();
         const highestTotal = Math.max(0, ...Object.values(totals));
         const displayedRound = gameOver ? rounds.length : rounds.length + 1;
         this.elements.roundNumber.textContent = String(displayedRound).padStart(2, '0');
         this.elements.roundTitle.textContent = gameOver ? 'Final scores are in' : `Round ${rounds.length + 1}`;
-        this.elements.gameStatus.textContent = `Highest total: ${highestTotal} / ${TARGET_SCORE}`;
+        this.elements.gameStatus.textContent = `Highest: ${highestTotal} / ${TARGET_SCORE}`;
         this.elements.roundForm.hidden = gameOver;
         this.elements.gameOverMessage.hidden = !gameOver;
 
@@ -228,32 +282,36 @@ export class SkyjoApp {
                     </div>
                     <input id="${escapeHtml(inputId)}" data-score-player="${escapeHtml(player.id)}" type="number" min="0" step="1" inputmode="numeric" placeholder="0" value="${escapeHtml(score)}" required>
                     <label class="finish-option">
-                        <input type="radio" name="first-to-finish" value="${escapeHtml(player.id)}" data-first-finisher ${isFirst ? 'checked' : ''} required>
-                        First to finish
+                        <input type="radio" name="first-to-finish" value="${escapeHtml(player.id)}" data-first-finisher aria-label="First to finish for ${escapeHtml(player.name)}" ${isFirst ? 'checked' : ''} required>
+                        First
                     </label>
                 </div>
             `;
         }).join('');
     }
 
-    renderHistory(players, rounds, totals) {
-        this.elements.historySection.hidden = rounds.length === 0;
+    renderScoreboard() {
+        const rankings = this.game.getRankings();
+        this.elements.standingsList.innerHTML = rankings.map((player, index) => {
+            const colorIndex = this.game.players.findIndex(item => item.id === player.id);
+            return `
+                <li class="standing-row">
+                    <span class="standing-rank">${index + 1}</span>
+                    <div class="standing-player">
+                        <span class="player-dot" style="background:${getPlayerColor(colorIndex)}"></span>
+                        <span>${escapeHtml(player.name)}<small>${player.firstToFinishCount} first-place finish${player.firstToFinishCount === 1 ? '' : 'es'}</small></span>
+                    </div>
+                    <strong class="standing-score">${player.total}<small> pts</small></strong>
+                </li>
+            `;
+        }).join('');
+    }
+
+    renderHistory(players, rounds) {
         if (rounds.length === 0) {
-            this.elements.totalsGrid.innerHTML = '';
-            this.elements.historyList.innerHTML = '';
+            this.elements.historyList.innerHTML = '<p class="muted empty-history">No validated rounds yet.</p>';
             return;
         }
-
-        this.elements.totalsGrid.innerHTML = players.map((player, index) => `
-            <article class="total-card" style="--player-color:${getPlayerColor(index)}">
-                <div class="total-card-header">
-                    <span class="player-dot" style="background:${getPlayerColor(index)}"></span>
-                    <span>${escapeHtml(player.name)}</span>
-                </div>
-                <strong>${totals[player.id]}</strong>
-                <small>cumulative points</small>
-            </article>
-        `).join('');
 
         this.elements.historyList.innerHTML = [...rounds].reverse().map(round => {
             const firstPlayer = players.find(player => player.id === round.firstToFinishId);
@@ -271,11 +329,29 @@ export class SkyjoApp {
         }).join('');
     }
 
-    renderChart(players, rounds) {
-        this.elements.chartSection.hidden = rounds.length === 0;
-        if (rounds.length > 0) {
-            this.chart.render(players, this.game.getCumulativeRounds());
+    renderChart(players) {
+        this.chart.render(players, this.game.getCumulativeRounds());
+    }
+
+    switchTab(tabName) {
+        const panels = {
+            round: this.elements.roundTab,
+            scoreboard: this.elements.scoreboardTab,
+            chart: this.elements.chartTab
+        };
+        if (!panels[tabName]) {
+            return;
         }
+
+        this.activeTab = tabName;
+        for (const [name, panel] of Object.entries(panels)) {
+            panel.hidden = name !== tabName;
+        }
+        this.elements.tabs.forEach(tab => {
+            const selected = tab.dataset.tab === tabName;
+            tab.setAttribute('aria-selected', String(selected));
+            tab.tabIndex = selected ? 0 : -1;
+        });
     }
 
     showScoreboard(requestFullscreen = false) {
@@ -285,18 +361,21 @@ export class SkyjoApp {
 
         const rankings = this.game.getRankings();
         this.elements.scoreboardSubtitle.textContent = `The ${TARGET_SCORE}-point target has been reached. Lowest cumulative score wins the game.`;
-        this.elements.scoreboardList.innerHTML = rankings.map(player => `
-            <li class="scoreboard-row">
-                <div class="scoreboard-player">
-                    <span class="player-dot" style="background:${getPlayerColor(this.game.players.findIndex(item => item.id === player.id))}"></span>
-                    <span>
-                        ${escapeHtml(player.name)}
-                        <small>${player.firstToFinishCount} first-place finish${player.firstToFinishCount === 1 ? '' : 'es'}</small>
-                    </span>
-                </div>
-                <span class="scoreboard-score">${player.total}<small> pts</small></span>
-            </li>
-        `).join('');
+        this.elements.scoreboardList.innerHTML = rankings.map(player => {
+            const colorIndex = this.game.players.findIndex(item => item.id === player.id);
+            return `
+                <li class="scoreboard-row">
+                    <div class="scoreboard-player">
+                        <span class="player-dot" style="background:${getPlayerColor(colorIndex)}"></span>
+                        <span>
+                            ${escapeHtml(player.name)}
+                            <small>${player.firstToFinishCount} first-place finish${player.firstToFinishCount === 1 ? '' : 'es'}</small>
+                        </span>
+                    </div>
+                    <span class="scoreboard-score">${player.total}<small> pts</small></span>
+                </li>
+            `;
+        }).join('');
         this.elements.scoreboard.hidden = false;
         document.body.classList.add('scoreboard-open');
         this.elements.scoreboardClose.focus();
@@ -324,7 +403,9 @@ export class SkyjoApp {
             const exitPromise = document.exitFullscreen();
             exitPromise?.catch(() => {});
         }
-        this.elements.newGame.focus();
+        if (!this.elements.appHeader.hidden) {
+            this.elements.newGame.focus();
+        }
     }
 
     showSetupError(message) {

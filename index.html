@@ -11,106 +11,104 @@
 
 <body>
     <div class="app-shell">
-        <header class="app-header">
-            <a class="brand" href="./" aria-label="Skyjo Score home">
+        <header id="app-header" class="app-header" hidden>
+            <div class="brand" aria-label="Skyjo Score">
                 <span class="brand-mark" aria-hidden="true">🎴</span>
                 <span>Skyjo <strong>Score</strong></span>
-            </a>
+            </div>
             <button id="new-game" class="button button-ghost" type="button">New game</button>
         </header>
 
         <main>
-            <section class="hero" aria-labelledby="page-title">
-                <div class="hero-copy">
-                    <p class="eyebrow">THE SCORE GUARDIAN</p>
-                    <h1 id="page-title">Every card.<br><span>Every point.</span></h1>
-                    <p>Keep the score, celebrate the comebacks, and crown the Skyjo champion.</p>
-                </div>
-                <div class="target-card" aria-label="Game target: 100 points">
-                    <span class="target-label">THE TARGET</span>
-                    <strong>100</strong>
-                    <span>cumulative points</span>
+            <section id="welcome-screen" class="welcome-screen" aria-labelledby="page-title">
+                <div class="hero welcome-hero">
+                    <div class="hero-copy">
+                        <p class="eyebrow">THE SCORE GUARDIAN</p>
+                        <h1 id="page-title">Every card.<br><span>Every point.</span></h1>
+                        <p>Keep the score, celebrate the comebacks.</p>
+                    </div>
+                    <button id="welcome-new-game" class="button button-primary button-large" type="button">New game <span aria-hidden="true">→</span></button>
                 </div>
             </section>
 
-            <section id="setup-section" class="panel setup-panel" aria-labelledby="players-title">
+            <section id="setup-screen" class="panel setup-panel" aria-labelledby="players-title" hidden>
                 <div class="section-heading">
                     <div>
                         <p class="eyebrow">LET’S PLAY</p>
                         <h2 id="players-title">Who’s playing?</h2>
                     </div>
-                    <span class="step-badge">01</span>
                 </div>
                 <form id="player-form" class="player-form">
                     <label for="player-name">Player name</label>
                     <div class="input-action">
                         <input id="player-name" name="player-name" type="text" maxlength="40" autocomplete="off" placeholder="e.g. Léa" required>
-                        <button class="button button-primary" type="submit">Add player</button>
+                        <button class="button button-primary" type="submit">Add</button>
                     </div>
                 </form>
                 <p id="setup-error" class="form-error" role="alert" hidden></p>
                 <ul id="player-list" class="player-list" aria-label="Players"></ul>
-                <p id="setup-hint" class="muted">Add at least one player to get started. You can add as many as you like.</p>
+                <p id="setup-hint" class="muted">Add your players, then start the game.</p>
+                <button id="start-game" class="button button-primary button-large start-game" type="button">Start game <span aria-hidden="true">→</span></button>
             </section>
 
-            <section id="game-section" class="panel game-panel" aria-labelledby="round-title" hidden>
-                <div class="section-heading">
-                    <div>
-                        <p class="eyebrow">ROUND <span id="round-number"></span></p>
-                        <h2 id="round-title">How did it go?</h2>
-                    </div>
-                    <span id="game-status" class="status-pill"></span>
-                </div>
-                <p class="muted round-instructions">Enter each player’s score for this round and choose who turned over their last card first.</p>
-                <form id="round-form">
-                    <div id="score-fields" class="score-fields"></div>
-                    <p id="round-error" class="form-error" role="alert" hidden></p>
-                    <div class="form-actions">
-                        <button id="validate-round" class="button button-primary button-large" type="submit">Validate round <span aria-hidden="true">→</span></button>
-                        <span class="muted">Totals update after validation</span>
-                    </div>
-                </form>
-                <div id="game-over-message" class="game-over-message" hidden>
-                    <div>
-                        <p class="eyebrow">100 POINTS REACHED</p>
-                        <h3>That’s a wrap!</h3>
-                        <p>The final leaderboard is ready.</p>
-                    </div>
-                    <button id="show-scoreboard" class="button button-primary" type="button">Show final scores</button>
-                </div>
-            </section>
+            <section id="game-screen" hidden>
+                <nav class="tabs" role="tablist" aria-label="Game views">
+                    <button id="tab-round" class="tab-button" type="button" role="tab" aria-selected="true" aria-controls="round-tab" data-tab="round">Round</button>
+                    <button id="tab-scoreboard" class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="scoreboard-tab" data-tab="scoreboard" tabindex="-1">Scores</button>
+                    <button id="tab-chart" class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="chart-tab" data-tab="chart" tabindex="-1">Chart</button>
+                </nav>
 
-            <section id="history-section" class="panel history-panel" aria-labelledby="history-title" hidden>
-                <div class="section-heading">
-                    <div>
-                        <p class="eyebrow">THE SCOREBOARD</p>
-                        <h2 id="history-title">The game so far</h2>
+                <section id="round-tab" class="tab-panel panel" role="tabpanel" aria-labelledby="tab-round">
+                    <div class="section-heading compact-heading">
+                        <div>
+                            <p class="eyebrow">ROUND <span id="round-number"></span></p>
+                            <h2 id="round-title">How did it go?</h2>
+                        </div>
+                        <span id="game-status" class="status-pill"></span>
                     </div>
-                    <span class="step-badge">02</span>
-                </div>
-                <div id="totals-grid" class="totals-grid"></div>
-                <h3 class="subsection-title">Round history</h3>
-                <div id="history-list" class="history-list"></div>
-            </section>
+                    <p class="muted round-instructions">Add scores and tap “First” for the player who finished first.</p>
+                    <form id="round-form">
+                        <div id="score-fields" class="score-fields"></div>
+                        <p id="round-error" class="form-error" role="alert" hidden></p>
+                        <div class="form-actions">
+                            <button id="validate-round" class="button button-primary button-large" type="submit">Validate round <span aria-hidden="true">→</span></button>
+                        </div>
+                    </form>
+                    <div id="game-over-message" class="game-over-message" hidden>
+                        <div>
+                            <p class="eyebrow">100 POINTS REACHED</p>
+                            <h3>That’s a wrap!</h3>
+                        </div>
+                        <button id="show-scoreboard" class="button button-primary" type="button">Final scores</button>
+                    </div>
+                </section>
 
-            <section id="chart-section" class="panel chart-panel" aria-labelledby="chart-title" hidden>
-                <div class="section-heading">
-                    <div>
-                        <p class="eyebrow">THE BIG PICTURE</p>
-                        <h2 id="chart-title">Scores on the rise</h2>
-                        <p class="muted">Cumulative points after each validated round.</p>
+                <section id="scoreboard-tab" class="tab-panel panel" role="tabpanel" aria-labelledby="tab-scoreboard" hidden>
+                    <div class="section-heading compact-heading">
+                        <div>
+                            <p class="eyebrow">LOWEST TO HIGHEST</p>
+                            <h2>Score board</h2>
+                            <p class="muted">Cumulative points</p>
+                        </div>
                     </div>
-                    <span class="step-badge">03</span>
-                </div>
-                <div id="score-chart" class="score-chart"></div>
-                <div id="chart-legend" class="chart-legend" aria-label="Chart legend"></div>
+                    <ol id="standings-list" class="standings-list"></ol>
+                    <h3 class="subsection-title">Round history</h3>
+                    <div id="history-list" class="history-list"></div>
+                </section>
+
+                <section id="chart-tab" class="tab-panel panel chart-panel" role="tabpanel" aria-labelledby="tab-chart" hidden>
+                    <div class="section-heading compact-heading">
+                        <div>
+                            <p class="eyebrow">THE BIG PICTURE</p>
+                            <h2>Scores on the rise</h2>
+                            <p class="muted">Cumulative points after each round.</p>
+                        </div>
+                    </div>
+                    <div id="score-chart" class="score-chart"></div>
+                    <div id="chart-legend" class="chart-legend" aria-label="Chart legend"></div>
+                </section>
             </section>
         </main>
-
-        <footer class="app-footer">
-            <span>Made for game nights</span>
-            <span>Scores stay in this browser</span>
-        </footer>
     </div>
 
     <div id="scoreboard" class="scoreboard" role="dialog" aria-modal="true" aria-labelledby="scoreboard-title" hidden>

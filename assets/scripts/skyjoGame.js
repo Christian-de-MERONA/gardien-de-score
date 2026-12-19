@@ -10,9 +10,11 @@ function createId() {
 
 export class SkyjoGame {
     constructor(state = {}) {
+        const rounds = Array.isArray(state.rounds) ? state.rounds : [];
         this.state = {
             players: Array.isArray(state.players) ? state.players : [],
-            rounds: Array.isArray(state.rounds) ? state.rounds : [],
+            rounds,
+            started: Boolean(state.started) || rounds.length > 0,
             draft: state.draft ?? { scores: {}, firstToFinishId: null }
         };
         this.normaliseDraft();
@@ -42,9 +44,20 @@ export class SkyjoGame {
         return this.state.draft;
     }
 
+    get started() {
+        return this.state.started;
+    }
+
+    startGame() {
+        if (this.state.players.length === 0) {
+            throw new Error('Add at least one player before starting the game.');
+        }
+        this.state.started = true;
+    }
+
     addPlayer(name) {
-        if (this.state.rounds.length > 0) {
-            throw new Error('Players cannot be changed after the first round is validated.');
+        if (this.state.started || this.state.rounds.length > 0) {
+            throw new Error('Players cannot be changed after the game starts.');
         }
 
         const trimmedName = String(name ?? '').trim();
@@ -65,8 +78,8 @@ export class SkyjoGame {
     }
 
     removePlayer(playerId) {
-        if (this.state.rounds.length > 0) {
-            throw new Error('Players cannot be changed after the first round is validated.');
+        if (this.state.started || this.state.rounds.length > 0) {
+            throw new Error('Players cannot be changed after the game starts.');
         }
 
         this.state.players = this.state.players.filter(player => player.id !== playerId);
@@ -87,6 +100,9 @@ export class SkyjoGame {
     }
 
     validateRound() {
+        if (!this.state.started) {
+            throw new Error('Start the game before validating a round.');
+        }
         if (this.isGameOver()) {
             throw new Error('This game is already finished.');
         }
@@ -159,13 +175,14 @@ export class SkyjoGame {
     }
 
     hasProgress() {
-        return this.state.players.length > 0 || this.state.rounds.length > 0;
+        return this.state.started || this.state.players.length > 0 || this.state.rounds.length > 0;
     }
 
     reset() {
         this.state = {
             players: [],
             rounds: [],
+            started: false,
             draft: { scores: {}, firstToFinishId: null }
         };
     }
