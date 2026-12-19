@@ -2,6 +2,8 @@
 
 A dependency-free, mobile-first score tracker for Skyjo game nights. Start from the welcome banner, add players, and move between the compact round form and chart with tabs. Each round-form row combines the player’s ascending total, round-score input, and First radio button. Home or the setup **Menu** button returns to the banner without losing the saved game. The game ends when a player reaches 100 cumulative points, with a page-filling final ranking overlay.
 
+Selecting a score field opens a bottom numeric keypad with digits, a positive/negative toggle, backspace, and Done. Negative whole-number scores are supported, including on the signed chart.
+
 The first player to finish has their round score doubled when it is equal to or higher than any other player’s score. A strictly lowest first-finisher score is not doubled.
 
 ## Run locally

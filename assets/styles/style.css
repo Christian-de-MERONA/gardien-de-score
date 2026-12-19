@@ -277,7 +277,8 @@ input[type="number"]:focus {
     background: white;
 }
 
-input[type="number"] {
+input[type="number"],
+.score-input {
     min-height: 42px;
     padding: 6px;
     text-align: center;
@@ -675,6 +676,78 @@ input[type="number"] {
     color: var(--muted);
     font-size: 0.78rem;
     font-weight: 700;
+}
+
+body.keypad-open {
+    padding-bottom: 320px;
+}
+
+.numeric-keypad {
+    position: fixed;
+    z-index: 900;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: var(--paper);
+    box-shadow: 0 -14px 36px rgba(63, 48, 120, 0.16);
+}
+
+.keypad-header,
+.keypad-display,
+.keypad-grid {
+    width: min(100%, 520px);
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.keypad-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.keypad-header .eyebrow {
+    margin-bottom: 2px;
+}
+
+.keypad-header strong {
+    font-size: 0.9rem;
+}
+
+.keypad-display {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--purple);
+    font-size: 1.5rem;
+    font-weight: 800;
+    text-align: right;
+}
+
+.keypad-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+}
+
+.keypad-key {
+    min-height: 46px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    color: var(--ink);
+    background: #f5f3fa;
+    font-size: 1.15rem;
+    font-weight: 800;
+}
+
+.keypad-key:hover {
+    background: #e9e4f2;
+}
+
+.keypad-key[data-key="sign"] {
+    color: var(--purple);
 }
 
 .scoreboard {

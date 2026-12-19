@@ -1,5 +1,6 @@
 import { TARGET_SCORE, getPlayerColor } from './constants.js';
 import { ScoreChart } from './chart.js';
+import { NumericKeypad } from './keypad.js';
 import { GameStorage } from './storage.js';
 
 function escapeHtml(value) {
@@ -47,6 +48,9 @@ export class SkyjoApp {
             roundForm: element('round-form'),
             roundEntry: element('round-entry'),
             scoreFields: element('score-fields'),
+            numericKeypad: element('numeric-keypad'),
+            keypadDisplay: element('keypad-display'),
+            keypadPlayer: element('keypad-player'),
             roundError: element('round-error'),
             gameOverMessage: element('game-over-message'),
             showScoreboard: element('show-scoreboard'),
@@ -61,6 +65,7 @@ export class SkyjoApp {
             toast: element('toast')
         };
         this.chart = new ScoreChart(this.elements.scoreChart, this.elements.chartLegend);
+        this.keypad = new NumericKeypad(this.elements.numericKeypad, this.elements.keypadDisplay, this.elements.keypadPlayer);
         this.toastTimeout = null;
         this.bindEvents();
         this.render();
@@ -82,6 +87,9 @@ export class SkyjoApp {
         });
         this.elements.scoreFields.addEventListener('input', event => this.updateDraft(event));
         this.elements.scoreFields.addEventListener('change', event => this.updateDraft(event));
+        this.elements.scoreFields.addEventListener('focusin', event => this.showKeypad(event));
+        this.elements.scoreFields.addEventListener('click', event => this.showKeypad(event));
+        this.elements.scoreFields.addEventListener('focusout', () => this.handleScoreFocusOut());
         this.elements.tabs.forEach((tab, index) => {
             tab.addEventListener('click', () => this.switchTab(tab.dataset.tab));
             tab.addEventListener('keydown', event => this.handleTabKeydown(event, index));
@@ -152,6 +160,26 @@ export class SkyjoApp {
         } catch (error) {
             this.showSetupError(error.message);
         }
+    }
+
+    showKeypad(event) {
+        const input = event.target.closest('[data-score-player]');
+        if (!input) {
+            return;
+        }
+        const player = this.game.players.find(item => item.id === input.dataset.scorePlayer);
+        this.keypad.attach(input, player?.name ?? '');
+    }
+
+    handleScoreFocusOut() {
+        window.setTimeout(() => {
+            const activeElement = document.activeElement;
+            if (activeElement && (this.elements.numericKeypad.contains(activeElement)
+                || activeElement.matches('[data-score-player]'))) {
+                return;
+            }
+            this.keypad.hide();
+        }, 0);
     }
 
     updateDraft(event) {
@@ -237,6 +265,7 @@ export class SkyjoApp {
             this.renderPlayers(players);
         }
         if (this.screen !== 'game') {
+            this.keypad.hide(true);
             return;
         }
 
@@ -282,6 +311,7 @@ export class SkyjoApp {
     }
 
     renderScoreFields() {
+        this.keypad.hide(true);
         const draft = this.game.draft;
         const rankings = this.game.getRankings();
         this.elements.scoreFields.innerHTML = rankings.map((player, index) => {
@@ -300,7 +330,7 @@ export class SkyjoApp {
                             <small class="player-total">Total <strong>${player.total}</strong></small>
                         </div>
                     </div>
-                    <input id="${escapeHtml(inputId)}" data-score-player="${escapeHtml(player.id)}" type="number" min="0" step="1" inputmode="numeric" placeholder="0" value="${escapeHtml(score)}" aria-label="Round score for ${escapeHtml(player.name)}" required>
+                    <input id="${escapeHtml(inputId)}" class="score-input" data-score-player="${escapeHtml(player.id)}" type="text" inputmode="none" autocomplete="off" readonly placeholder="0" value="${escapeHtml(score)}" aria-label="Round score for ${escapeHtml(player.name)}" required>
                     <label class="finish-option">
                         <input type="radio" name="first-to-finish" value="${escapeHtml(player.id)}" data-first-finisher aria-label="First to finish for ${escapeHtml(player.name)}" ${isFirst ? 'checked' : ''} required>
                         First
@@ -352,6 +382,9 @@ export class SkyjoApp {
             return;
         }
 
+        if (this.activeTab !== tabName) {
+            this.keypad.hide(true);
+        }
         this.activeTab = tabName;
         for (const [name, panel] of Object.entries(panels)) {
             panel.hidden = name !== tabName;
@@ -368,6 +401,7 @@ export class SkyjoApp {
             return;
         }
 
+        this.keypad.hide(true);
         const rankings = this.game.getRankings();
         this.elements.scoreboardSubtitle.textContent = `The ${TARGET_SCORE}-point target has been reached. Lowest cumulative score wins the game.`;
         this.elements.scoreboardList.innerHTML = rankings.map(player => {

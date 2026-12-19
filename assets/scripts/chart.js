@@ -28,15 +28,15 @@ export class ScoreChart {
         const margin = { top: 24, right: 24, bottom: 48, left: 58 };
         const plotWidth = width - margin.left - margin.right;
         const plotHeight = height - margin.top - margin.bottom;
-        const highestScore = Math.max(
-            TARGET_SCORE,
-            ...cumulativeRounds.flatMap(round => Object.values(round.scores))
-        );
-        const yMax = Math.max(TARGET_SCORE, Math.ceil((highestScore * 1.1) / 20) * 20);
+        const scores = cumulativeRounds.flatMap(round => Object.values(round.scores));
+        const lowestScore = Math.min(0, ...scores);
+        const highestScore = Math.max(TARGET_SCORE, ...scores);
+        const yMin = lowestScore < 0 ? Math.floor(lowestScore / 20) * 20 - 20 : 0;
+        const yMax = Math.max(TARGET_SCORE + 20, Math.ceil(highestScore / 20) * 20 + 20);
         const x = index => cumulativeRounds.length === 1
             ? margin.left + plotWidth / 2
             : margin.left + (index / (cumulativeRounds.length - 1)) * plotWidth;
-        const y = value => margin.top + plotHeight - (value / yMax) * plotHeight;
+        const y = value => margin.top + ((yMax - value) / (yMax - yMin)) * plotHeight;
         const labelStep = Math.max(1, Math.ceil(cumulativeRounds.length / 8));
         const elements = [
             `<svg viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="score-chart-title">`,
@@ -44,7 +44,7 @@ export class ScoreChart {
         ];
 
         for (let tick = 0; tick <= 5; tick += 1) {
-            const value = Math.round((yMax / 5) * tick);
+            const value = Math.round(yMin + ((yMax - yMin) / 5) * tick);
             const tickY = y(value);
             elements.push(
                 `<line class="chart-grid" x1="${margin.left}" y1="${tickY}" x2="${width - margin.right}" y2="${tickY}"></line>`,

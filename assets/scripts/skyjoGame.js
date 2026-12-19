@@ -114,8 +114,8 @@ export class SkyjoGame {
         for (const player of this.state.players) {
             const rawScore = this.state.draft.scores[player.id];
             const score = Number(rawScore);
-            if (rawScore === '' || rawScore === null || !Number.isInteger(score) || score < 0) {
-                throw new Error(`Enter a whole-number score of 0 or more for ${player.name}.`);
+            if (String(rawScore ?? '').trim() === '' || !Number.isInteger(score)) {
+                throw new Error(`Enter a whole-number score for ${player.name}.`);
             }
             scores[player.id] = score;
         }
