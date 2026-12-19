@@ -73,14 +73,11 @@
                     </div>
                     <p class="muted round-instructions">Add scores. Tap “First” for the finisher; their score doubles unless strictly lowest.</p>
                     <form id="round-form">
-                        <div class="form-totals" aria-labelledby="totals-title">
-                            <div class="form-totals-heading">
-                                <h3 id="totals-title">Total scores</h3>
-                                <span class="muted">Lowest first</span>
-                            </div>
-                            <ol id="standings-list" class="standings-list standings-list-compact"></ol>
-                        </div>
                         <div id="round-entry">
+                            <div class="form-totals-heading">
+                                <h3 id="totals-title">Total / round</h3>
+                                <span class="muted">Lowest total first</span>
+                            </div>
                             <div id="score-fields" class="score-fields"></div>
                             <p id="round-error" class="form-error" role="alert" hidden></p>
                             <div class="form-actions">
