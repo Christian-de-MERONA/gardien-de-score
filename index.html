@@ -16,7 +16,10 @@
                 <span class="brand-mark" aria-hidden="true">🎴</span>
                 <span>Skyjo <strong>Score</strong></span>
             </div>
-            <button id="new-game" class="button button-ghost" type="button">New game</button>
+            <div class="header-actions">
+                <button id="home-button" class="button button-ghost" type="button">Home</button>
+                <button id="new-game" class="button button-ghost" type="button">New game</button>
+            </div>
         </header>
 
         <main>
@@ -27,7 +30,10 @@
                         <h1 id="page-title">Every card.<br><span>Every point.</span></h1>
                         <p>Keep the score, celebrate the comebacks.</p>
                     </div>
-                    <button id="welcome-new-game" class="button button-primary button-large" type="button">New game <span aria-hidden="true">→</span></button>
+                    <div class="welcome-actions">
+                        <button id="welcome-resume" class="button button-ghost" type="button" hidden>Resume game</button>
+                        <button id="welcome-new-game" class="button button-primary button-large" type="button">New game <span aria-hidden="true">→</span></button>
+                    </div>
                 </div>
             </section>
 
@@ -54,7 +60,6 @@
             <section id="game-screen" hidden>
                 <nav class="tabs" role="tablist" aria-label="Game views">
                     <button id="tab-round" class="tab-button" type="button" role="tab" aria-selected="true" aria-controls="round-tab" data-tab="round">Round</button>
-                    <button id="tab-scoreboard" class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="scoreboard-tab" data-tab="scoreboard" tabindex="-1">Scores</button>
                     <button id="tab-chart" class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="chart-tab" data-tab="chart" tabindex="-1">Chart</button>
                 </nav>
 
@@ -68,10 +73,19 @@
                     </div>
                     <p class="muted round-instructions">Add scores. Tap “First” for the finisher; their score doubles unless strictly lowest.</p>
                     <form id="round-form">
-                        <div id="score-fields" class="score-fields"></div>
-                        <p id="round-error" class="form-error" role="alert" hidden></p>
-                        <div class="form-actions">
-                            <button id="validate-round" class="button button-primary button-large" type="submit">Validate round <span aria-hidden="true">→</span></button>
+                        <div class="form-totals" aria-labelledby="totals-title">
+                            <div class="form-totals-heading">
+                                <h3 id="totals-title">Total scores</h3>
+                                <span class="muted">Lowest first</span>
+                            </div>
+                            <ol id="standings-list" class="standings-list standings-list-compact"></ol>
+                        </div>
+                        <div id="round-entry">
+                            <div id="score-fields" class="score-fields"></div>
+                            <p id="round-error" class="form-error" role="alert" hidden></p>
+                            <div class="form-actions">
+                                <button id="validate-round" class="button button-primary button-large" type="submit">Validate round <span aria-hidden="true">→</span></button>
+                            </div>
                         </div>
                     </form>
                     <div id="game-over-message" class="game-over-message" hidden>
@@ -81,19 +95,6 @@
                         </div>
                         <button id="show-scoreboard" class="button button-primary" type="button">Final scores</button>
                     </div>
-                </section>
-
-                <section id="scoreboard-tab" class="tab-panel panel" role="tabpanel" aria-labelledby="tab-scoreboard" hidden>
-                    <div class="section-heading compact-heading">
-                        <div>
-                            <p class="eyebrow">LOWEST TO HIGHEST</p>
-                            <h2>Score board</h2>
-                            <p class="muted">Cumulative points</p>
-                        </div>
-                    </div>
-                    <ol id="standings-list" class="standings-list"></ol>
-                    <h3 class="subsection-title">Round history</h3>
-                    <div id="history-list" class="history-list"></div>
                 </section>
 
                 <section id="chart-tab" class="tab-panel panel chart-panel" role="tabpanel" aria-labelledby="tab-chart" hidden>
@@ -106,6 +107,8 @@
                     </div>
                     <div id="score-chart" class="score-chart"></div>
                     <div id="chart-legend" class="chart-legend" aria-label="Chart legend"></div>
+                    <h3 class="subsection-title">Round history</h3>
+                    <div id="history-list" class="history-list"></div>
                 </section>
             </section>
         </main>
@@ -118,7 +121,7 @@
             <p id="scoreboard-subtitle" class="scoreboard-subtitle"></p>
             <ol id="scoreboard-list" class="scoreboard-list"></ol>
             <div class="scoreboard-actions">
-                <button id="scoreboard-close" class="button button-ghost" type="button">Back to scores</button>
+                <button id="scoreboard-close" class="button button-ghost" type="button">Back to game</button>
                 <button id="scoreboard-restart" class="button button-primary" type="button">Play again</button>
             </div>
         </div>

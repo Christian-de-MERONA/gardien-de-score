@@ -64,6 +64,17 @@ input:focus-visible {
     padding: 16px 0 4px;
 }
 
+.header-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.header-actions .button {
+    min-height: 38px;
+    padding: 7px 10px;
+    font-size: 0.76rem;
+}
+
 .brand {
     display: inline-flex;
     gap: 8px;
@@ -185,9 +196,14 @@ h3 {
     font-size: 1rem;
 }
 
-.welcome-hero .button {
-    width: 100%;
+.welcome-actions {
+    display: grid;
+    gap: 8px;
     margin-top: 28px;
+}
+
+.welcome-actions .button {
+    width: 100%;
 }
 
 .panel {
@@ -341,7 +357,7 @@ input[type="number"] {
     z-index: 10;
     top: 8px;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 5px;
     margin: 14px 0;
     padding: 5px;
@@ -386,6 +402,29 @@ input[type="number"] {
 .round-instructions {
     margin-bottom: 14px;
     font-size: 0.8rem;
+}
+
+.form-totals {
+    margin-bottom: 14px;
+    padding: 10px;
+    border-radius: 13px;
+    background: #f8f6ff;
+}
+
+.form-totals-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 7px;
+}
+
+.form-totals-heading h3 {
+    margin: 0;
+    font-size: 0.84rem;
+}
+
+.form-totals-heading .muted {
+    font-size: 0.7rem;
 }
 
 .score-fields {
@@ -533,6 +572,40 @@ input[type="number"] {
     color: var(--purple);
     font-size: 1.25rem;
     white-space: nowrap;
+}
+
+.standings-list-compact {
+    gap: 3px;
+}
+
+.standings-list-compact .standing-row {
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    gap: 7px;
+    padding: 5px 7px;
+    border: 0;
+    background: transparent;
+}
+
+.standings-list-compact .standing-row:first-child {
+    background: #fff9e8;
+}
+
+.standings-list-compact .standing-rank {
+    width: 22px;
+    height: 22px;
+    font-size: 0.68rem;
+}
+
+.standings-list-compact .standing-player {
+    font-size: 0.8rem;
+}
+
+.standings-list-compact .standing-player small {
+    display: none;
+}
+
+.standings-list-compact .standing-score {
+    font-size: 1rem;
 }
 
 .subsection-title {
