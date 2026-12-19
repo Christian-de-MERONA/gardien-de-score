@@ -359,7 +359,7 @@ export class SkyjoApp {
                 <article class="history-round">
                     <div class="history-round-header">
                         <strong>Manche ${round.number}</strong>
-                        <span class="first-finisher">🏁 ${escapeHtml(firstPlayer?.name ?? 'Joueur inconnu')} est arrivé en premier</span>
+                        <span class="first-finisher">🏁 ${escapeHtml(firstPlayer?.name ?? 'Joueur inconnu')} a terminé 1er</span>
                     </div>
                     <ul class="history-scores">
                         ${scores}

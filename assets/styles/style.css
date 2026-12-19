@@ -672,6 +672,33 @@ input[type="number"],
     stroke-width: 4;
 }
 
+.chart-latest-point {
+    stroke-width: 5;
+}
+
+.chart-latest-connector {
+    stroke-width: 2;
+    stroke-dasharray: 5 5;
+    opacity: 0.75;
+}
+
+.chart-latest-label rect {
+    fill: rgba(255, 255, 255, 0.95);
+    stroke-width: 2;
+}
+
+.chart-latest-name {
+    fill: var(--ink);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.chart-latest-score {
+    fill: var(--purple);
+    font-size: 20px;
+    font-weight: 800;
+}
+
 .chart-empty {
     padding: 30px 12px;
     color: var(--muted);
