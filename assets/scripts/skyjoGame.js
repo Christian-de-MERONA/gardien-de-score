@@ -178,15 +178,17 @@ export class SkyjoGame {
 
     getRankings() {
         const totals = this.getTotals();
-        return this.state.players.map(player => ({
-            ...player,
-            total: totals[player.id],
-            firstToFinishCount: this.state.rounds.filter(round => round.firstToFinishId === player.id).length
-        })).sort((first, second) =>
-            first.total - second.total
-            || second.firstToFinishCount - first.firstToFinishCount
-            || first.name.localeCompare(second.name)
-        );
+        return this.state.players
+            .map(player => ({
+                ...player,
+                total: totals[player.id],
+                firstToFinishCount: this.state.rounds.filter(round => round.firstToFinishId === player.id).length
+            }))
+            .sort((first, second) =>
+                first.total - second.total
+                || second.firstToFinishCount - first.firstToFinishCount
+                || first.name.localeCompare(second.name)
+            );
     }
 
     isGameOver() {
