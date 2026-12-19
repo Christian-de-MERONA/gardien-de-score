@@ -28,6 +28,7 @@ export class SkyjoApp {
             welcomeResume: element('welcome-resume'),
             welcomeNewGame: element('welcome-new-game'),
             setupScreen: element('setup-screen'),
+            setupHome: element('setup-home'),
             startGame: element('start-game'),
             gameScreen: element('game-screen'),
             homeButton: element('home-button'),
@@ -73,6 +74,7 @@ export class SkyjoApp {
         });
         this.elements.playerName.addEventListener('input', () => this.clearSetupError());
         this.elements.playerList.addEventListener('click', event => this.removePlayer(event));
+        this.elements.setupHome.addEventListener('click', () => this.goHome());
         this.elements.startGame.addEventListener('click', () => this.startGame());
         this.elements.roundForm.addEventListener('submit', event => {
             event.preventDefault();

@@ -219,6 +219,12 @@ h3 {
     margin-top: 28px;
 }
 
+.setup-home {
+    min-height: 38px;
+    padding: 7px 11px;
+    font-size: 0.76rem;
+}
+
 .section-heading {
     display: flex;
     gap: 12px;
