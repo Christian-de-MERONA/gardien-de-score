@@ -147,7 +147,10 @@ export class SkyjoGame {
 
     getRoundScore(round, playerId) {
         const score = round.scores[playerId] ?? 0;
-        return this.shouldDoubleRoundScore(round, playerId) ? score * 2 : score;
+        if (!this.shouldDoubleRoundScore(round, playerId)) {
+            return score;
+        }
+        return Math.max(0, score * 2);
     }
 
     getTotals() {

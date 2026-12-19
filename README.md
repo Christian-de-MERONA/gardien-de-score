@@ -4,7 +4,7 @@ Application mobile de suivi des scores pour vos soirées Skyjo. Commencez par la
 
 Sélectionnez un champ de score pour ouvrir le clavier numérique du bas de l’écran : chiffres, bascule positif/négatif, effacement et bouton **Terminé**. Les nombres entiers négatifs sont pris en charge, y compris sur le graphique.
 
-Le score de la manche du joueur arrivé en premier est doublé s’il est égal ou supérieur au score d’un autre joueur. Un score de premier arrivé strictement inférieur à tous les autres n’est pas doublé.
+Le score de la manche du joueur arrivé en premier est doublé s’il est égal ou supérieur au score d’un autre joueur. Un score de premier arrivé strictement inférieur à tous les autres n’est pas doublé. Si le score doublé est négatif, il devient 0.
 
 ## Exécuter localement
 
