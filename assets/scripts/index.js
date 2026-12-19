@@ -229,17 +229,19 @@ export class SkyjoApp {
 
     requestNewGame() {
         if (this.game.hasProgress()
-            && !window.confirm('Commencer une nouvelle partie ? Les joueurs et les scores actuels seront effacés.')) {
+            && !window.confirm('Commencer une nouvelle partie avec les mêmes joueurs ? Les manches et les scores seront réinitialisés.')) {
             return;
         }
 
-        this.game.reset();
-        this.screen = 'setup';
+        this.game.restart();
+        this.screen = this.game.started ? 'game' : 'setup';
         this.activeTab = 'round';
         this.persist();
         this.hideScoreboard();
         this.render();
-        this.showToast('Ajoutez vos joueurs pour commencer une nouvelle partie.');
+        this.showToast(this.game.players.length > 0
+            ? 'Nouvelle partie avec les mêmes joueurs.'
+            : 'Ajoutez vos joueurs pour commencer une nouvelle partie.');
     }
 
     confirmRefresh(event) {

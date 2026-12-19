@@ -197,6 +197,17 @@ export class SkyjoGame {
         return this.state.started || this.state.players.length > 0 || this.state.rounds.length > 0;
     }
 
+    restart() {
+        this.state.rounds = [];
+        if (this.state.players.length === 0) {
+            this.state.started = false;
+        }
+        this.state.draft = {
+            scores: Object.fromEntries(this.state.players.map(player => [player.id, 0])),
+            firstToFinishId: null
+        };
+    }
+
     reset() {
         this.state = {
             players: [],
