@@ -1,98 +1,170 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-
+    <meta name="theme-color" content="#6c5ce7">
     <link rel="stylesheet" href="./assets/styles/style.css">
-    <title>Gardien de score</title>
+    <title>Gardien de Score</title>
 </head>
 
 <body>
-    <header>
-        <nav class="navbar navbar-expand-lg navbar-light bg-light">
-            <div class="container">
-                <a class="navbar-brand" href="/">Gardien de score</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarNav">
-                    <ul class="navbar-nav">
-                        <li class="nav-item">
-                            <a class="nav-link active" aria-current="page" href="/">SKYJO</a>
-                        </li>
-                        <!-- <li class="nav-item">
-                            <a class="nav-link" href="#">Monopoly Junior</a>
-                        </li> -->
-                    </ul>
-                </div>
+    <div class="app-shell">
+        <header id="app-header" class="app-header" hidden>
+            <div class="brand" aria-label="Skyjo Score">
+                <span class="brand-mark" aria-hidden="true">🎴</span>
+                <span>Skyjo <strong>Score</strong></span>
             </div>
-        </nav>
-    </header>
-    <main class="background">
-        <h1>SKYJO <a onclick="skyjoGame.getGame()">log game</a>
-        </h1>
-        <table class="table">
-            <thead>
-                <tr>
-                    <th scope="col"></th>
-                    <th scope="col"><input class="w-100 player" data-column="1" type="text" placeholder="Joueur 1"></th>
-                    <th scope="col"><input class="w-100 player" data-column="2" type="text" placeholder="Joueur 2"></th>
-                    <th scope="col">
-                        <button id="add-player" class="btn btn-primary">Ajouter un joueur</button>
-                    </th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr class="game-round">
-                    <th scope="row" class="round">1</th>
-                    <td>
-                        <div class="first-to-finish__group">
-                            <div class="player-name"></div>
-                            <input type="checkbox" class="first-to-finish" name="first-to-finish">
-                            <label for="first-to-finish">1er</label>
-                        </div>
-                        <input class="w-100 player-round-score" data-column="1" type="number" step="1" disabled>
-                    </td>
-                    <td>
-                        <div class="first-to-finish__group">
-                            <div class="player-name"></div>
-                            <input type="checkbox" class="first-to-finish" name="first-to-finish">
-                            <label for="first-to-finish">1er</label>
-                        </div>
-                        <input class="w-100 player-round-score" data-column="2" type="number" step="1" disabled>
-                    </td>
-                </tr>
-                <tr class="round-action">
-                    <td>
-                        <button id="new-round" class="btn btn-secondary">Nouvelle manche</button>
-                    </td>
-                </tr>
-            </tbody>
-            <tfoot>
-                <tr id="totals" class="bg-dark text-white">
-                    <th scope="row">Totaux</th>
-                    <td class="total-score text-center" data-column="1"><span class="player"></span><span class="score"></span></td>
-                    <td class="total-score text-center" data-column="2"><span class="player"></span><span class="score"></span></td>
-                </tr>
-            </tfoot>
-        </table>
-        <!-- <div id="actions">
-            <button id="new-round" type="button" class="btn btn-primary">Nouvelle manche</button>
-            <button id="reset" type="button" class="btn btn-danger">Effacer les scores</button>
+            <div class="header-actions">
+                <button id="home-button" class="button button-ghost" type="button">Accueil</button>
+                <button id="new-game" class="button button-ghost" type="button">Nouvelle partie</button>
+            </div>
+        </header>
 
-        </div> -->
-    </main>
+        <main>
+            <section id="welcome-screen" class="welcome-screen" aria-labelledby="page-title">
+                <div class="hero welcome-hero">
+                    <div class="hero-copy">
+                        <h1 id="page-title">Gardien de Score</h1>
+                        <p>Suivez les scores, célébrez les remontées.</p>
+                    </div>
+                    <div class="welcome-actions">
+                        <button id="welcome-resume" class="button button-ghost" type="button" hidden>Reprendre la partie</button>
+                        <button id="welcome-new-game" class="button button-primary button-large" type="button">Nouvelle partie <span aria-hidden="true">→</span></button>
+                    </div>
+                </div>
+            </section>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
-        crossorigin="anonymous"></script>
-    <script src="./assets/scripts/skyjoGame.js"></script>
-    <script src="./assets/scripts/index.js"></script>
+            <section id="setup-screen" class="panel setup-panel" aria-labelledby="players-title" hidden>
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">À VOUS DE JOUER</p>
+                        <h2 id="players-title">Qui joue ?</h2>
+                    </div>
+                    <button id="setup-home" class="button button-ghost setup-home" type="button" aria-label="Retour au menu">Menu</button>
+                </div>
+                <form id="player-form" class="player-form">
+                    <label for="player-name">Nom du joueur</label>
+                    <div class="input-action">
+                        <input id="player-name" name="player-name" type="text" maxlength="40" autocomplete="off" placeholder="ex. Léa" required>
+                        <button class="button button-primary" type="submit">Ajouter</button>
+                    </div>
+                </form>
+                <p id="setup-error" class="form-error" role="alert" hidden></p>
+                <ul id="player-list" class="player-list" aria-label="Joueurs"></ul>
+                <p id="setup-hint" class="muted">Ajoutez vos joueurs, puis lancez la partie.</p>
+                <button id="start-game" class="button button-primary button-large start-game" type="button">Lancer la partie <span aria-hidden="true">→</span></button>
+            </section>
+
+            <section id="game-screen" hidden>
+                <nav class="tabs" role="tablist" aria-label="Vues de la partie">
+                    <button id="tab-round" class="tab-button" type="button" role="tab" aria-selected="true" aria-controls="round-tab" data-tab="round">Manche</button>
+                    <button id="tab-chart" class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="chart-tab" data-tab="chart" tabindex="-1">Graphique</button>
+                </nav>
+
+                <section id="round-tab" class="tab-panel panel" role="tabpanel" aria-labelledby="tab-round">
+                    <div class="section-heading compact-heading">
+                        <div>
+                            <p class="eyebrow">MANCHE <span id="round-number"></span></p>
+                            <h2 id="round-title">Comment s’est passée la manche ?</h2>
+                        </div>
+                        <span id="game-status" class="status-pill"></span>
+                    </div>
+                    <p class="muted round-instructions">Saisissez les scores. Touchez « 1er » pour le joueur arrivé en premier ; son score est doublé sauf s’il est strictement le plus bas. Un score négatif doublé devient 0.</p>
+                    <form id="round-form">
+                        <div id="round-entry">
+                            <div class="form-totals-heading">
+                                <h3 id="totals-title">Total / manche</h3>
+                                <span class="muted">Total le plus bas d’abord</span>
+                            </div>
+                            <div id="score-fields" class="score-fields"></div>
+                            <p id="round-error" class="form-error" role="alert" hidden></p>
+                            <div class="form-actions">
+                                <button id="validate-round" class="button button-primary button-large" type="submit">Valider la manche <span aria-hidden="true">→</span></button>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="game-over-message" class="game-over-message" hidden>
+                        <div>
+                            <p class="eyebrow">100 POINTS ATTEINTS</p>
+                            <h3>C’est terminé !</h3>
+                        </div>
+                        <button id="show-scoreboard" class="button button-primary" type="button">Scores finaux</button>
+                    </div>
+                </section>
+
+                <section id="chart-tab" class="tab-panel panel chart-panel" role="tabpanel" aria-labelledby="tab-chart" hidden>
+                    <div class="section-heading compact-heading">
+                        <div>
+                            <p class="eyebrow">VUE D’ENSEMBLE</p>
+                            <h2>L’évolution des scores</h2>
+                            <p class="muted">Points cumulés après chaque manche.</p>
+                        </div>
+                    </div>
+                    <div id="score-chart" class="score-chart"></div>
+                    <div id="chart-legend" class="chart-legend" aria-label="Légende du graphique"></div>
+                    <h3 class="subsection-title">Historique des manches</h3>
+                    <div id="history-list" class="history-list"></div>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <div id="numeric-keypad" class="numeric-keypad" role="group" aria-label="Clavier numérique" hidden>
+        <div class="keypad-header">
+            <div>
+                <p class="eyebrow">SCORE DE LA MANCHE</p>
+                <strong id="keypad-player"></strong>
+            </div>
+            <button class="button button-ghost" type="button" data-keypad-done>Terminé</button>
+        </div>
+        <output id="keypad-display" class="keypad-display" aria-live="polite">0</output>
+        <div class="keypad-grid">
+            <button class="keypad-key" type="button" data-key="1">1</button>
+            <button class="keypad-key" type="button" data-key="2">2</button>
+            <button class="keypad-key" type="button" data-key="3">3</button>
+            <button class="keypad-key" type="button" data-key="4">4</button>
+            <button class="keypad-key" type="button" data-key="5">5</button>
+            <button class="keypad-key" type="button" data-key="6">6</button>
+            <button class="keypad-key" type="button" data-key="7">7</button>
+            <button class="keypad-key" type="button" data-key="8">8</button>
+            <button class="keypad-key" type="button" data-key="9">9</button>
+            <button class="keypad-key" type="button" data-key="sign" aria-label="Basculer entre positif et négatif">±</button>
+            <button class="keypad-key" type="button" data-key="0">0</button>
+            <button class="keypad-key" type="button" data-key="backspace" aria-label="Effacer le dernier chiffre">⌫</button>
+        </div>
+    </div>
+
+    <div id="new-game-choice" class="choice-overlay" role="dialog" aria-modal="true" aria-labelledby="new-game-choice-title" hidden>
+        <div class="choice-card">
+            <p class="eyebrow">NOUVELLE PARTIE</p>
+            <h2 id="new-game-choice-title">Que voulez-vous faire ?</h2>
+            <p class="choice-description">Conservez la liste actuelle ou repartez avec de nouveaux joueurs.</p>
+            <div class="choice-actions">
+                <button id="restart-with-players" class="button button-primary" type="button">Utiliser les derniers joueurs</button>
+                <button id="start-from-scratch" class="button button-ghost" type="button">Repartir de zéro</button>
+                <button id="cancel-new-game" class="button button-ghost" type="button">Annuler</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="scoreboard" class="scoreboard" role="dialog" aria-modal="true" aria-labelledby="scoreboard-title" hidden>
+        <div class="scoreboard-card">
+            <p class="eyebrow">PARTIE TERMINÉE</p>
+            <h2 id="scoreboard-title">Le classement final</h2>
+            <p id="scoreboard-subtitle" class="scoreboard-subtitle"></p>
+            <ol id="scoreboard-list" class="scoreboard-list"></ol>
+            <div class="scoreboard-actions">
+                <button id="scoreboard-close" class="button button-ghost" type="button">Retour à la partie</button>
+                <button id="scoreboard-restart" class="button button-primary" type="button">Rejouer</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="./assets/scripts/index.js"></script>
 </body>
 
 </html>
